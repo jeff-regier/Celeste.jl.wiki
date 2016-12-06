@@ -1,0 +1,26 @@
+The Celeste model has a lot of parameters. Many are specific to Celeste; some are standard astronomical concepts which nonetheless may be unfamiliar to non-astronomers working on Celeste. Most have been documented in one or another publication about Celeste, but those go quickly out of date, and units are often unclear. This page is intended to provide a precise description of the many terms and parameters you will come across.
+
+## General terminology
+
+* **Light source** or just **source**: refers to a star or galaxy, or generically an object in an image which we wish to make inference about.
+* **FITS file**: a standard, widely-used file format in astronomy. A FITS file can contain one or more *extensions*, each of which contains an image (a 2-D array of values, interpreted as *counts*) and headers (a list of key-value pairs, possibly with comments). FITS files can contain non-image data but we don't do that.
+* **nanomaggy** (nMgy): a unit of flux; the physical unit of brightness throughout Celeste.
+* **SDSS**: the [Sloan Digital Sky Survey](http://www.sdss.org/), the source of all the imagery Celeste is currently being run on.
+* **Degrees, arcminutes, arcseconds**: these are units of "position" in the sky, each 1/60th of the previous one. See [Wikipedia](https://en.wikipedia.org/wiki/Minute_and_second_of_arc).
+
+## Image parameters
+
+* **Optical sensitivity** "iota": the number of "counts" (the raw units of the image) per nMgy of flux; describes the "gain" of the instrument used to take a particular image.
+* **Sky level** "epsilon": the baseline brightness of an image, in nMgy per pixel; this amount of brightness would be observed even in an area of sky with no light sources present.
+* **World coordinate system** (WCS): the simplest coordinate system in an image is *pixel coordinates*, which starts at (1, 1) at the center of the lower-left pixel and increase by one for each pixel. In order to put images on a common, physical coordinate system, the WCS is essentially an affine transformation applied to pixel coordinates: `(x,y in world coordinates) = A * (x,y in pixel coordinates) + b`, where `A` is a 2x2 (invertible) matrix and `b` is a 2x1 vector. The values of `A` and `b` are encoded in the FITS header in a standard way. The units of world coordinates are a matter of convention; we use degrees, because that's what SDSS uses. This is a very incomplete description but is enough to get you started, and there are plenty of sources to read more.
+
+## Source parameters
+
+* **Position**: the (x, y) center of the source, in world coordinates (degrees, in our case)
+* **Prototype mixture**: 
+* **Half-light radius**: the radius which contains half of the source's total flux. We measure it in pixels. This is only really defined for a circular source, so for an elliptical source, we define the half-light radius by transforming the elliptical source into a circular one while preserving area (i.e., stretching along the minor axis and shrinking along the major axis so as to preserve area), then taking the half-light radius of the resulting circular source. (Of course, sources in real images are not perfectly elliptical; this transformation is based on our fitting of ideal profiles.) This corresponds to `ids.e_scale`, but you must multiply `e_scale` by the square-root of the axis ratio to get half-light radius (see #437).
+* **Axis ratio**: the length of the minor axis divided by the length of the major axis; a measure of ellipticity. Corresponds to `ids.e_axis`.
+* **Angle**: the angle between the major axis of the source and the x-axis, measured in radians north of east. Corresponds to `ids.e_angle`.
+* **Brightness**: total flux of the source, in nMgy. Corresponds to `ids.r1` and `ids.r2`, which represent the mean and variance of a normal distribution for log brightness.
+* **Color**: 
+* **Star/galaxy mixture**: 
