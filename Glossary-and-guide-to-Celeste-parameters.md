@@ -16,11 +16,14 @@ The Celeste model has a lot of parameters. Many are specific to Celeste; some ar
 
 ## Source parameters
 
-* **Position**: the (x, y) center of the source, in world coordinates (degrees, in our case)
-* **Prototype mixture**: 
+Parameters for all sources (stars and galaxies):
+* **Position**: the (x, y) center of the source, in world coordinates (degrees, in our case). Corresponds to `(ids.u[1], ids.u[2])`.
+* **Brightness**: total flux of the source, in nMgy, in the "r" color band (see below). Corresponds to `ids.r1[s]` and `ids.r2[s]`, which represent the mean and variance of a normal distribution for log brightness; `s=1` for inferred brightness if the object is a star and `s=2` if the object is a galaxy.
+* **Color**: Celeste works with images taken in five different color bands, called the u, g, r, i, and z bands. (Imagine taking five pictures of the same scene with your camera, one with a red filter over the lens, one with a green filter, etc.) "Color" in Celeste is represented as the four ratios of brightness from one band to the next; in combination with the brightness in one band (r, the "reference band"), these values determine brightness in all bands. `ids.c1[i, s]` represents the mean of a normal distribution on the log-ratio of the (i+1)-th band divided by the i-th band; `ids.c2[i, s]` holds the variance. As with brightness, `s` determines whether the inferred parameters are for a star or galaxy.
+* **Star/galaxy mixture**: `ids.a[1]` is the probability that a source is a star, `ids.a[2]` that it is a galaxy.
+
+Parameters for galaxies only:
+* **Prototype mixture**: Celeste represents galaxies as ideal brightness profiles. We start with a circularly symmetric profile, then squish it into an ellipse and rotate it into a particular orientation. Even for a perfectly circular galaxy, though, we have to decide how brightness falls off with radius. We mix between two different profiles for this, the *exponential* profile and the *de Vaucouleurs* profile. (Both are ultimately approximated by mixtures of Gaussians, when it comes down to it.) `ids.e_dev` represents the mixture between these two profiles. (TODO: is this on the range 0-1? does `e_dev = 1` represent exponential or de Vaucouleurs?)
 * **Half-light radius**: the radius which contains half of the source's total flux. We measure it in pixels. This is only really defined for a circular source, so for an elliptical source, we define the half-light radius by transforming the elliptical source into a circular one while preserving area (i.e., stretching along the minor axis and shrinking along the major axis so as to preserve area), then taking the half-light radius of the resulting circular source. (Of course, sources in real images are not perfectly elliptical; this transformation is based on our fitting of ideal profiles.) This corresponds to `ids.e_scale`, but you must multiply `e_scale` by the square-root of the axis ratio to get half-light radius (see #437).
 * **Axis ratio**: the length of the minor axis divided by the length of the major axis; a measure of ellipticity. Corresponds to `ids.e_axis`.
 * **Angle**: the angle between the major axis of the source and the x-axis, measured in radians north of east. Corresponds to `ids.e_angle`.
-* **Brightness**: total flux of the source, in nMgy. Corresponds to `ids.r1` and `ids.r2`, which represent the mean and variance of a normal distribution for log brightness.
-* **Color**: 
-* **Star/galaxy mixture**: 
