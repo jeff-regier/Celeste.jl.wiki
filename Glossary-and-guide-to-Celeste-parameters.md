@@ -28,3 +28,11 @@ Parameters for galaxies only:
 * **Half-light radius**: the radius which contains half of the source's total flux. We measure it in pixels. This is only really defined for a circular source, so for an elliptical source, we define the half-light radius by transforming the elliptical source into a circular one while preserving area (i.e., stretching along the minor axis and shrinking along the major axis so as to preserve area), then taking the half-light radius of the resulting circular source. (Of course, sources in real images are not perfectly elliptical; this transformation is based on our fitting of ideal profiles.) This corresponds to `ids.e_scale`, but you must multiply `e_scale` by the square-root of the axis ratio to get half-light radius (see #437).
 * **Axis ratio**: the length of the minor axis divided by the length of the major axis; a measure of ellipticity. Corresponds to `ids.e_axis`.
 * **Angle**: the angle between the major axis of the source and the x-axis, measured in radians north of east. Corresponds to `ids.e_angle`.
+
+## Common short variables names
+
+Yes, you will encounter some one- and two-letter variable names throughout Celeste, but there are common conventions:
+
+* `ea`: short for `ElboArgs`, which stores all of the information needed to evaluate the variational objective function (images, model parameters, number of light sources, etc.)
+* `vp`: short for `VariationalParams`, the parameters of the model (enumerated above) which we optimize
+* `s`: generally indexes a light source, in `1...ea.S` 
