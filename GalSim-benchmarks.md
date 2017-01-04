@@ -17,7 +17,7 @@ If you wish the generate test images yourself, the script `galsim_benchmarks.py`
 3. Run `vagrant ssh`. You will now be logged into the virtual machine with GalSim installed.
 4. From within the VM, run `cd /vagrant && python galsim_benchmarks.py`.
 
-You will then have a file `output/galsim_benchmarks_*.fits` (under `benchmark/galsim`) containing the test images in a multi-extension FITS file.
+You will then have a file `output/galsim_benchmarks_*.fits` (under `benchmark/galsim`) containing the test images in a multi-extension FITS file. The "*" holds an MD5 hash of the file contents, which serves to uniquely identify different versions of the file. The script also writes the generated FITS filename to `latest_filenames/latest_galsim_benchmarks.txt`, which gets checked into git.
 
 ## Running Celeste on test images
 
@@ -64,3 +64,12 @@ The per-source headers are suffixed with an integer 1-`CLNSRC` indexing the rele
 ## Defining new test images
 
 Take a look at the bottom of `galsim_benchmarks.py`. There are many simple examples and you can add a new (decorated) function to define a new test case.
+
+## The 500-source field
+
+In addition to the above benchmarks, there is a separate script, `benchmarks/galsim/galsim_field.py`, which generates a single field-sized image with 500 light sources. The process actually requires two steps:
+
+1. Run `generate_catalog_from_prior.jl` to draw 500 sources from the Celeste prior and generate a FITS catalog (a FITS file with no image, just a data table holding characteristics of each source, one row per source).
+2. Run `galsim_field.py` to generate the FITS image from the catalog (actually five images, one per color band).
+
+The script `run_galsim_field.jl` runs Celeste joint inference on these images, prints a summary of results, and writes full results to `galsim_field_results.csv` for debugging.
