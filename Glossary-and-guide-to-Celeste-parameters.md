@@ -7,6 +7,7 @@ The Celeste model has a lot of parameters. Many are specific to Celeste; some ar
 * **nanomaggy** (nMgy): a unit of flux; the physical unit of brightness throughout Celeste.
 * **SDSS**: the [Sloan Digital Sky Survey](http://www.sdss.org/), the source of all the imagery Celeste is currently being run on.
 * **Degrees, arcminutes, arcseconds**: these are units of "position" in the sky, each 1/60th of the previous one. See [Wikipedia](https://en.wikipedia.org/wiki/Minute_and_second_of_arc).
+* **Catalog**: a list of light sources (in a particular image or sky region), usually including parameters of the source, either estimated in some way or as "ground truth" (i.e., for synthetic imagery).
 
 ## Image parameters
 
