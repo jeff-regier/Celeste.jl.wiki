@@ -100,7 +100,7 @@ Here are some examples of use:
         benchmark/accuracy/output/stripe82_coadd_catalog_<hash>.csv
     $ julia benchmark/accuracy/run_celeste_on_field.jl --use-full-initialization \
         benchmark/accuracy/output/sdss_4263_5_119_primary_<hash>.csv
-    $ julia benchmark/accuracy/score_predictions \
+    $ julia benchmark/accuracy/score_predictions.jl \
         benchmark/accuracy/output/stripe82_coadd_catalog_<hash>.csv \
         benchmark/accuracy/output/sdss_4263_5_119_primary_<hash>.csv \
         benchmark/accuracy/output/sdss_4263_5_119_predictions_<hash>.csv
@@ -115,7 +115,7 @@ Here are some examples of use:
     $ julia benchmark/accuracy/run_celeste_on_field.jl \
         benchmark/accuracy/output/celeste_prior_catalog_<hash>.csv
         --image-fits benchmark/galsim/output/celeste_prior_catalog_<hash>_images_<hash>.fits
-    $ julia benchmark/accuracy/score_predictions \
+    $ julia benchmark/accuracy/score_predictions.jl \
         benchmark/accuracy/output/celeste_prior_catalog_<hash>.csv \
         benchmark/accuracy/output/celeste_prior_catalog_<hash>_images_<hash>_predictions_<hash>.csv
     ```
