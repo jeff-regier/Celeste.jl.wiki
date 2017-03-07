@@ -10,7 +10,7 @@ The immediate goal of the Config object is to **eliminate webs of keyword argume
 
 Why is this better? First, it's just ugly to have a web of keyword args spreading through the code; this makes for large blocks of repetitive, hard-to-read code, and makes it hard to separate the actual data flowing through the code (e.g., images, variational params) from the configuration options. Second, because you want to make them optional, you either have to duplicate the default value in many places, or you have to do all this Nullable business, which isn't particularly pretty in Julia. (You could alternatively make a global const holding the default value but I find that ugly too for all the global references.)
 
-Why is this bad? Because eventually this object could grow gigantic, holding parameters for disparate parts of the Celeste codebase. Then it's hard to tell what's used where or what the effect of changing a parameter is, and it's generally harder to understand and reason about the codebase.
+Why is this bad? Because eventually this object could grow gigantic, holding parameters for disparate parts of the Celeste codebase. Then it's hard to tell what's used where or what the effect of changing a parameter is, and it's generally harder to understand and reason about the codebase. For that reason, if you can put a locally-relevant set of parameters into its own object, you should do that in preference to pulling all params into the `Configs.Config` object.
 
 That's why the initial implementation is just a first step. If it does succeed and grow, it should be refactored into a hierarchy of smaller objects, each corresponding to a subset of the Celeste code. If it doesn't take off, no time wasted.
 
