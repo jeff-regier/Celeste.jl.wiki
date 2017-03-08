@@ -2,6 +2,8 @@
 
 The code in the [galsim/benchmarks](https://github.com/jeff-regier/Celeste.jl/tree/master/benchmark/galsim) directory uses [GalSim](https://github.com/GalSim-developers/GalSim) to generate synthetic star and galaxy imagery and uses these images to benchmark Celeste's accuracy.
 
+The code in this directory is in the process of being partially replaced by [[Accuracy benchmarks]]. However, this directory will still hold code for setting up the GalSim distribution and generating synthetic imagery using GalSim.
+
 ## Fetching pre-built test images
 
 Run `make fetch` in `benchmark/galsim`.
