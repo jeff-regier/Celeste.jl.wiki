@@ -97,7 +97,7 @@ Here are some examples of use:
     ```
     $ julia benchmark/accuracy/write_ground_truth_catalog_csv.jl coadd
     $ julia benchmark/accuracy/sdss_rcf_to_csv.jl \
-        benchmark/accuracy/output/stripe82_coadd_catalog_<hash>.csv
+        --objid-csv benchmark/accuracy/output/stripe82_coadd_catalog_<hash>.csv
     $ julia benchmark/accuracy/run_celeste_on_field.jl --use-full-initialization \
         benchmark/accuracy/output/sdss_4263_5_119_primary_<hash>.csv
     $ julia benchmark/accuracy/score_predictions.jl \
@@ -118,4 +118,14 @@ Here are some examples of use:
     $ julia benchmark/accuracy/score_predictions.jl \
         benchmark/accuracy/output/celeste_prior_catalog_<hash>.csv \
         benchmark/accuracy/output/celeste_prior_catalog_<hash>_images_<hash>_predictions_<hash>.csv
+    ```
+* To run Celeste on another SDSS RCF "primary" predictions both for initialization and as ground truth:
+    
+    ```
+    $ julia benchmark/accuracy/sdss_rcf_to_csv.jl --run 6075 --camcol 2 --field 29
+    $ julia benchmark/accuracy/run_celeste_on_field.jl --use-full-initialization \
+        benchmark/accuracy/output/sdss_6075_2_29_primary_<hash>.csv
+    $ julia benchmark/accuracy/score_predictions.jl \
+        benchmark/accuracy/output/sdss_6075_2_29_primary_<hash>.csv \
+        benchmark/accuracy/output/sdss_6075_2_29_predictions_<hash>.csv
     ```
