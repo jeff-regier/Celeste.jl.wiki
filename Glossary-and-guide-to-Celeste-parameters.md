@@ -6,6 +6,7 @@ The Celeste model has a lot of parameters. Many are specific to Celeste; some ar
 * **FITS file**: a standard, widely-used file format in astronomy. A FITS file can contain one or more *extensions*, each of which contains an image (a 2-D array of values, interpreted as *counts*) and headers (a list of key-value pairs, possibly with comments). FITS files can contain non-image data but we don't do that.
 * **nanomaggy** (nMgy): a unit of flux; the physical unit of brightness throughout Celeste.
 * **SDSS**: the [Sloan Digital Sky Survey](http://www.sdss.org/), the source of all the imagery Celeste is currently being run on.
+    * **RCF**: stands for **run**, **camcol**, **field**. This triplet of numbers defines an area of the sky in the SDSS data.
 * **Degrees, arcminutes, arcseconds**: these are units of "position" in the sky, each 1/60th of the previous one. See [Wikipedia](https://en.wikipedia.org/wiki/Minute_and_second_of_arc).
 * **Catalog**: a list of light sources (in a particular image or sky region), usually including parameters of the source, either estimated in some way or as "ground truth" (i.e., for synthetic imagery).
 
