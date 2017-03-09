@@ -51,7 +51,7 @@ For any ground truth catalog, one can generate synthetic imagery in two ways:
 The command
 
 ```
-$ julia sdss_rcf_to_csv.jl <coadd_catalog>
+$ julia sdss_rcf_to_csv.jl --objid-csv <coadd_catalog>
 ```
 
 will read the Stripe82 "primary" catalog (from pre-downloaded FITS files) and write it in CSV form
@@ -60,6 +60,8 @@ for two things:
 
 1. Initializing Celeste for a run on Stripe82 imagery.
 2. Comparing Celeste's accuracy to the "primary" catalog.
+
+You can also specify a different RCF and omit the ground truth catalog, to run Celeste outside of Stripe82 and compare to primary.
 
 ## Running Celeste
 
