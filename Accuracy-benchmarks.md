@@ -82,7 +82,8 @@ catalog, writing predictions to a new catalog under the `output` subdirectory.
 The command
 
 ```
-$ julia benchmark/accuracy/score_predictions.jl <ground truth CSV> <predictions CSV> [predictions CSV]
+$ julia benchmark/accuracy/score_predictions.jl \
+    <ground truth CSV> <predictions CSV> [predictions CSV]
 ```
 
 compares one or two prediction catalogs to a ground truth catalog, summarizing their performance
