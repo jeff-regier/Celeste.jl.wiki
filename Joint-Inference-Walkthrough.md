@@ -1,11 +1,24 @@
 # Overview
-Joint inference uses the Cyclades algorithm, which is an algorithm for parallel stochastic optimization. Cyclades maintains serializability (avoids conflicting read/writes to the parameters in a multicore setting) so optimizing with 8 threads produces the same result as optimizing with 1 thread. Serializability is important as conflicts may lead to non-convergence or poorer results.
+Joint inference uses the Cyclades algorithm, which is an algorithm for parallel stochastic optimization. Cyclades maintains serializability by avoiding conflicting read and writes by different cores to shared model parameters. So optimizing with 8 threads produces the same result as optimizing with 1 thread. Serializability is important as conflicting read and writes by different cores may lead to non-convergence or poorer results.
 
-# Terms
-
+# Batches in Cyclades
+batch - A group of stochastic updates assigned to a single core. Each core is assigned the same number of batches. Cyclades ensures that updates in the i'th batch assigned to a core will not conflict with updates in the i'th batch assigned to a different core. This means all cores can perform updates in their i'th batch in parallel without worrying about conflicts. However, this also means that a core can not move on to the i+1'th batch until all other cores finish their i'th batch, since updates are not guaranteed to be nonconflicting across batches.  
 
 # Main Idea
 Cyclades is a partitioning algorithm that creates a schedule of non-conflicting stochastic updates. 
 
-![Cyclades algorithm](https://camo.githubusercontent.com/c22a357519078b301d57b466167ccc6db1194e35/68747470733a2f2f7261772e6769746875622e636f6d2f61676e75736d6178696d75732f6379636c616465732f6d61737465722f696d616765732f4379636c616465732e706e67)
+![](https://camo.githubusercontent.com/c22a357519078b301d57b466167ccc6db1194e35/68747470733a2f2f7261772e6769746875622e636f6d2f61676e75736d6178696d75732f6379636c616465732f6d61737465722f696d616765732f4379636c616465732e706e67)
 
+Cyclades works on sparse stochastic optimization methods where updates only access/modify a subset of the model variables.
+[image of bipartite graph]
+
+## Step 1 - Create a conflict graph G from updates to model parameters
+First construct a bipartite graph where an edge exists from update u to model parameter x if update u reads/modifies parameter x. This creates a bipartite graph as depicted in the image above.
+
+## Step 2 - Randomly sample a set of updates from graph G and compute connected components on this set of updates. Remove this set of updates from the total set.
+Computing connected components on this set of updates tells us which updates conflict with each other. Specifically, updates in the same component access the same model parameters so they must be executed by a single core. Updates in different components access a disjoint set of model parameters, so they can be executed in parallel without worrying about conflicts.
+
+## Step 3 - Distributed the set of updates to different cores (output from step 2)
+Assign all updates in a particular connected component to be executed by a single core. The current core to assign to chosen as to minimize load imbalance. Repeat until there are no more components. 
+
+## Repeat from step 2 if there are still updates to assign
