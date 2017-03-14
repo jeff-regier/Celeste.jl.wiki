@@ -40,7 +40,7 @@ In Celeste, light source (e.g: galaxy or star) parameters are stochastically opt
 ## Synchronization
 Since a core needs to wait for all other cores to finish batch i before processing batch i+1, thread barriers are placed after the processing of a batch. 
 
-## Optimization
+## Termination
 We run parallel stochastic updates over all light sources according to the Cyclades schedule a fixed number of times (currently set at around 3 or 4).
 
 ## Shuffling
