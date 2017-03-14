@@ -5,7 +5,7 @@ Joint inference uses the Cyclades algorithm, which is an algorithm for parallel 
 batch - A group of stochastic updates assigned to a single core. Each core is assigned the same number of batches. Cyclades ensures that updates in the i'th batch assigned to a core will not conflict with updates in the i'th batch assigned to a different core. This means all cores can perform updates in their i'th batch in parallel without worrying about conflicts. However, this also means that a core can not move on to the i+1'th batch until all other cores finish their i'th batch, since updates are not guaranteed to be nonconflicting across batches.  
 
 # Main Idea
-Cyclades is a partitioning algorithm that creates a schedule of non-conflicting stochastic updates for multiple cores. 
+Cyclades is a partitioning algorithm that creates a schedule of non-conflicting stochastic updates to be executed by multiple cores. 
 
 ![](https://camo.githubusercontent.com/c22a357519078b301d57b466167ccc6db1194e35/68747470733a2f2f7261772e6769746875622e636f6d2f61676e75736d6178696d75732f6379636c616465732f6d61737465722f696d616765732f4379636c616465732e706e67)
 
