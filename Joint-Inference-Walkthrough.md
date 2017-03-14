@@ -14,14 +14,14 @@ Cyclades works on sparse stochastic optimization methods where updates only acce
 
 # Algorithm
 * Step 1 - Create a conflict graph G from updates to model parameters
-** Construct a bipartite graph where an edge exists from update u to model parameter x if update u reads/modifies parameter x. This creates a bipartite graph as depicted in the image above.
+..* Construct a bipartite graph where an edge exists from update u to model parameter x if update u reads/modifies parameter x. This creates a bipartite graph as depicted in the image above.
 
 * Step 1.5 - Assign current batch index b = 0
 
-* Step 2 - Randomly sample a set of updates from graph G and compute connected components on this set of updates. ** Remove this set of updates from the total set. Computing connected components on this set of updates tells us which updates conflict with each other. Specifically, updates in the same component access the same model parameters so they must be executed by a single core. Updates in different components access a disjoint set of model parameters, so they can be executed in parallel without worrying about conflicts.
+* Step 2 - Randomly sample a set of updates from graph G and compute connected components on this set of updates. ..* Remove this set of updates from the total set. Computing connected components on this set of updates tells us which updates conflict with each other. Specifically, updates in the same component access the same model parameters so they must be executed by a single core. Updates in different components access a disjoint set of model parameters, so they can be executed in parallel without worrying about conflicts.
 
 * Step 3 - Distributed the set of updates (output from step 2) to different cores 
-** Assign all updates in a particular connected component to be executed by a single core for batch b. The current core to assign is chosen as to minimize load imbalance within batch b. Repeat until there are no more components. 
+..* Assign all updates in a particular connected component to be executed by a single core for batch b. The current core to assign is chosen as to minimize load imbalance within batch b. Repeat until there are no more components. 
 
 * Step 4 - Increment b by 1. Repeat from step 2 if there are still updates to assign
 
