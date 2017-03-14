@@ -21,8 +21,8 @@ Cyclades works on sparse stochastic optimization methods where updates only acce
 * Step 2 - Randomly sample a set of updates from graph G and compute connected components on this set of updates. Remove this set of updates from the total set. 
   * Computing connected components on this set of updates tells us which updates conflict with each other. Specifically, updates in the same component access the same model parameters so they must be executed by a single core. Updates in different components access a disjoint set of model parameters, so they can be executed in parallel without worrying about conflicts.
 
-* Step 3 - Distributed the set of updates (output from step 2) to different cores 
-  * Assign all updates in a particular connected component to be executed by a single core for batch b. The current core to assign is chosen as to minimize load imbalance within batch b. Repeat until there are no more components. 
+* Step 3 - Distribute the set of updates (output from step 2) to different cores 
+  * Assign all updates in a particular connected component to be executed by a single core for batch b. The current core to assign is chosen as to minimize load imbalance. Repeat until there are no more components from the output of step 2. 
 
 * Step 4 - Increment b by 1. Repeat from step 2 if there are still updates to assign
 
