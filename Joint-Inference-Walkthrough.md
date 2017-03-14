@@ -10,7 +10,7 @@ Cyclades is a partitioning algorithm that creates a schedule of non-conflicting 
 ![](https://camo.githubusercontent.com/c22a357519078b301d57b466167ccc6db1194e35/68747470733a2f2f7261772e6769746875622e636f6d2f61676e75736d6178696d75732f6379636c616465732f6d61737465722f696d616765732f4379636c616465732e706e67)
 
 Cyclades works on sparse stochastic optimization methods where updates only access/modify a subset of the model variables.
-[image of bipartite graph]
+![](https://raw.githubusercontent.com/agnusmaximus/cyclades/master/images/bipartite_graph.png)
 
 # Algorithm
 * Step 1 - Create a conflict graph G from updates to model parameters
