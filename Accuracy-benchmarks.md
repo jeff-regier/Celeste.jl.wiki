@@ -92,7 +92,7 @@ compares one or two prediction catalogs to a ground truth catalog, summarizing t
 
 ## Examples
 
-Here are some examples of use:
+Here are some examples of use (commands are relative to the `benchmark/accuracy` directory):
 
 * To run Celeste on Stripe82 real imagery using "primary" predictions for initialization, as in real
   runs, and compare Celeste to Stripe82 primary accuracy:
