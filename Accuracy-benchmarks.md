@@ -127,7 +127,7 @@ Here are some examples of use (commands are relative to the `benchmark/accuracy`
         output/celeste_prior_catalog_<hash>_images_<hash>_predictions_<first hash>.csv
         output/celeste_prior_catalog_<hash>_images_<hash>_predictions_<second hash>.csv
     ```
-* To run Celeste on another SDSS RCF "primary" predictions both for initialization and as ground truth:
+* To run Celeste on another SDSS RCF using "primary" predictions both for initialization and as ground truth:
     
     ```
     $ julia sdss_rcf_to_csv.jl \
