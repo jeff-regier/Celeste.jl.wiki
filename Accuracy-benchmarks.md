@@ -117,10 +117,10 @@ Here are some examples of use:
     # go to benchmark/galsim/ and generate synthetic imagery from the above-generated catalog
     $ julia run_celeste_on_field.jl \
         output/celeste_prior_catalog_<hash>.csv
-        --image-fits ../../benchmark/galsim/output/celeste_prior_catalog_<hash>_images_<hash>.fits
+        --image-fits ../galsim/output/celeste_prior_catalog_<hash>_images_<hash>.fits
     $ julia run_celeste_on_field.jl \
         output/celeste_prior_catalog_<hash>.csv
-        --image-fits ../../benchmark/galsim/output/celeste_prior_catalog_<hash>_images_<hash>.fits
+        --image-fits ../galsim/output/celeste_prior_catalog_<hash>_images_<hash>.fits
         --joint
     $ julia score_predictions.jl \
         output/celeste_prior_catalog_<hash>.csv \
