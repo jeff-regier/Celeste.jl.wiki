@@ -103,7 +103,7 @@ Here are some examples of use (commands are relative to the `benchmark/accuracy`
         --objid-csv output/stripe82_coadd_catalog_<hash>.csv
     $ julia run_celeste_on_field.jl --use-full-initialization \
         output/sdss_4263_5_119_primary_<hash>.csv
-    $ julia benchmark/accuracy/score_predictions.jl \
+    $ julia score_predictions.jl \
         output/stripe82_coadd_catalog_<hash>.csv \
         output/sdss_4263_5_119_primary_<hash>.csv \
         output/sdss_4263_5_119_predictions_<hash>.csv
