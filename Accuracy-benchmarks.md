@@ -98,39 +98,44 @@ Here are some examples of use:
   runs, and compare Celeste to Stripe82 primary accuracy:
     
     ```
-    $ julia benchmark/accuracy/write_ground_truth_catalog_csv.jl coadd
-    $ julia benchmark/accuracy/sdss_rcf_to_csv.jl \
-        --objid-csv benchmark/accuracy/output/stripe82_coadd_catalog_<hash>.csv
-    $ julia benchmark/accuracy/run_celeste_on_field.jl --use-full-initialization \
-        benchmark/accuracy/output/sdss_4263_5_119_primary_<hash>.csv
+    $ julia write_ground_truth_catalog_csv.jl coadd
+    $ julia sdss_rcf_to_csv.jl \
+        --objid-csv output/stripe82_coadd_catalog_<hash>.csv
+    $ julia run_celeste_on_field.jl --use-full-initialization \
+        output/sdss_4263_5_119_primary_<hash>.csv
     $ julia benchmark/accuracy/score_predictions.jl \
-        benchmark/accuracy/output/stripe82_coadd_catalog_<hash>.csv \
-        benchmark/accuracy/output/sdss_4263_5_119_primary_<hash>.csv \
-        benchmark/accuracy/output/sdss_4263_5_119_predictions_<hash>.csv
+        output/stripe82_coadd_catalog_<hash>.csv \
+        output/sdss_4263_5_119_primary_<hash>.csv \
+        output/sdss_4263_5_119_predictions_<hash>.csv
     ```
     
 * To run Celeste on GalSim imagery from a "prior" ground truth catalog, using partial information
   from the ground truth catalog for initialization, and compare single to joint inference:
     
     ```
-    $ julia benchmark/accuracy/write_ground_truth_catalog_csv.jl prior
+    $ julia write_ground_truth_catalog_csv.jl prior
     # go to benchmark/galsim/ and generate synthetic imagery from the above-generated catalog
-    $ julia benchmark/accuracy/run_celeste_on_field.jl \
-        benchmark/accuracy/output/celeste_prior_catalog_<hash>.csv
-        --image-fits benchmark/galsim/output/celeste_prior_catalog_<hash>_images_<hash>.fits
-    $ julia benchmark/accuracy/score_predictions.jl \
-        benchmark/accuracy/output/celeste_prior_catalog_<hash>.csv \
-        benchmark/accuracy/output/celeste_prior_catalog_<hash>_images_<hash>_predictions_<hash>.csv
+    $ julia run_celeste_on_field.jl \
+        output/celeste_prior_catalog_<hash>.csv
+        --image-fits ../../benchmark/galsim/output/celeste_prior_catalog_<hash>_images_<hash>.fits
+    $ julia run_celeste_on_field.jl \
+        output/celeste_prior_catalog_<hash>.csv
+        --image-fits ../../benchmark/galsim/output/celeste_prior_catalog_<hash>_images_<hash>.fits
+        --joint
+    $ julia score_predictions.jl \
+        output/celeste_prior_catalog_<hash>.csv \
+        output/celeste_prior_catalog_<hash>_images_<hash>_predictions_<first hash>.csv
+        output/celeste_prior_catalog_<hash>_images_<hash>_predictions_<second hash>.csv
     ```
 * To run Celeste on another SDSS RCF "primary" predictions both for initialization and as ground truth:
     
     ```
-    $ julia benchmark/accuracy/sdss_rcf_to_csv.jl \
+    $ julia sdss_rcf_to_csv.jl \
         --run 6075 --camcol 2 --field 29
-    $ julia benchmark/accuracy/run_celeste_on_field.jl --use-full-initialization \
+    $ julia run_celeste_on_field.jl --use-full-initialization \
         --run 6075 --camcol 2 --field 29 \
-        benchmark/accuracy/output/sdss_6075_2_29_primary_<hash>.csv
-    $ julia benchmark/accuracy/score_predictions.jl \
-        benchmark/accuracy/output/sdss_6075_2_29_primary_<hash>.csv \
-        benchmark/accuracy/output/sdss_6075_2_29_predictions_<hash>.csv
+        output/sdss_6075_2_29_primary_<hash>.csv
+    $ julia score_predictions.jl \
+        output/sdss_6075_2_29_primary_<hash>.csv \
+        output/sdss_6075_2_29_predictions_<hash>.csv
     ```
