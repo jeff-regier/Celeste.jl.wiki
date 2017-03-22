@@ -87,7 +87,14 @@ $ julia benchmark/accuracy/score_predictions.jl \
 ```
 
 compares one or two prediction catalogs to a ground truth catalog, summarizing their performance
-(and comparing to each other, if two are given).
+(and comparing to each other, if two are given). You can also use
+
+```
+$ julia benchmark/accuracy/score_uncertainty.jl \
+    <ground truth CSV> <Celeste predictions CSV>
+```
+
+to examine the distribution of errors relative to posterior SDs (for those parameters with a posterior distribution).
 
 
 ## Examples
@@ -106,6 +113,9 @@ Here are some examples of use (commands are relative to the `benchmark/accuracy`
     $ julia score_predictions.jl \
         output/stripe82_coadd_catalog_<hash>.csv \
         output/sdss_4263_5_119_primary_<hash>.csv \
+        output/sdss_4263_5_119_predictions_<hash>.csv
+    $ julia score_uncertainty.jl \
+        output/stripe82_coadd_catalog_<hash>.csv \
         output/sdss_4263_5_119_predictions_<hash>.csv
     ```
     
