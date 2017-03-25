@@ -30,12 +30,11 @@ order by run, camcol, field
 Then, you can fetch ground truth catalog data by running a query such as
 
 ```sql
-#declare @BRIGHT bigint set @BRIGHT=dbo.fPhotoFlags('BRIGHT')
+--declare @BRIGHT bigint set @BRIGHT=dbo.fPhotoFlags('BRIGHT')
 declare @EDGE bigint set @EDGE=dbo.fPhotoFlags('EDGE')
 declare @SATURATED bigint set @SATURATED=dbo.fPhotoFlags('SATURATED')
 declare @NODEBLEND bigint set @NODEBLEND=dbo.fPhotoFlags('NODEBLEND')
-declare @bad_flags bigint set
-@bad_flags=(@SATURATED|@BRIGHT|@EDGE|@NODEBLEND)
+declare @bad_flags bigint set @bad_flags=(@SATURATED|@EDGE|@NODEBLEND)
 
 select *
 from (
@@ -53,8 +52,8 @@ from (
   from stripe82.photoobj
   where
     run in (106, 206) and
-    ra between 0.449 and 0.599 and
-    dec between 0.417 and 0.629
+    ra between 0.442 and 0.607 and
+    dec between 0.410 and 0.636
 ) as tmp
 where
   ((psfmag_i < 22 and probpsf = 1) 
