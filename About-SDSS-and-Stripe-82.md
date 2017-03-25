@@ -57,8 +57,9 @@ from (
     dec between 0.417 and 0.629
 ) as tmp
 where
-  ((psfmag_i < 22 and probpsf = 1) or (probpsf = 0 and (expmag_i < 22 or devmag_i < 22))) and
-  (flags & @bad_flags) = 0
+  ((psfmag_i < 22 and probpsf = 1) 
+   or (probpsf = 0 and (expmag_i < 22 or devmag_i < 22)))
+  and (flags & @bad_flags) = 0
 ```
 
 where you can modify the bounds on `ra` and `dec`. Finally, download the `mydb.s82_coadd` table as a FITS file.
