@@ -24,7 +24,7 @@ where
   rerun = 301 and
   ramin > 0 and ramax < 1 and
   decmin > 0 and decmax < 1
-order by run
+order by run, camcol, field
 ```
 
 Then, you can fetch ground truth catalog data by running a query such as
