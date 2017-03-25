@@ -27,7 +27,7 @@ where
 order by run, camcol, field
 ```
 
-Then, you can fetch ground truth catalog data by running a query such as
+Then, you can fetch ground truth catalog data by selecting the "Stripe82" context (top left of CasJobs interface) and running a query such as
 
 ```sql
 --declare @BRIGHT bigint set @BRIGHT=dbo.fPhotoFlags('BRIGHT')
