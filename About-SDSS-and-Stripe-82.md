@@ -61,3 +61,7 @@ where
 ```
 
 where you can modify the bounds on `ra` and `dec`. Finally, download the `mydb.s82_0_1_0_1` table as a FITS file.
+
+### How to run CAS queries
+
+Go to https://skyserver.sdss.org/CasJobs/SubmitJob.aspx. You will need to create a (free) account.
