@@ -39,28 +39,29 @@ declare @bad_flags bigint set
 
 select *
 from (
-select
-  objid, rerun, run, camcol, field, flags,
-  ra, dec, probpsf,
-  psfmag_u, psfmag_g, psfmag_r, psfmag_i, psfmag_z,
-  devmag_u, devmag_g, devmag_r, devmag_i, devmag_z,
-  expmag_u, expmag_g, expmag_r, expmag_i, expmag_z,
-  fracdev_r,
-  devab_r, expab_r,
-  devphi_r, expphi_r,
-  devrad_r, exprad_r
-into coadd_field_catalog
-from stripe82.photoobj
-where
-  run in (106, 206) and
-  ra between 0.449 and 0.599 and
-  dec between 0.417 and 0.629) as tmp
+  select
+    objid, rerun, run, camcol, field, flags,
+    ra, dec, probpsf,
+    psfmag_u, psfmag_g, psfmag_r, psfmag_i, psfmag_z,
+    devmag_u, devmag_g, devmag_r, devmag_i, devmag_z,
+    expmag_u, expmag_g, expmag_r, expmag_i, expmag_z,
+    fracdev_r,
+    devab_r, expab_r,
+    devphi_r, expphi_r,
+    devrad_r, exprad_r
+  into coadd_field_catalog
+  from stripe82.photoobj
+  where
+    run in (106, 206) and
+    ra between 0.449 and 0.599 and
+    dec between 0.417 and 0.629
+) as tmp
 where
   ((psfmag_i < 22 and probpsf = 1) or (probpsf = 0 and (expmag_i < 22 or devmag_i < 22))) and
   (flags & @bad_flags) = 0
 ```
 
-where you can modify the bounds on `ra` and `dec`. Finally, download the `mydb.s82_0_1_0_1` table as a FITS file.
+where you can modify the bounds on `ra` and `dec`. Finally, download the `mydb.s82_coadd` table as a FITS file.
 
 ### How to run CAS queries
 
