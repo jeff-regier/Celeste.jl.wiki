@@ -8,6 +8,7 @@ The Celeste model has a lot of parameters. Many are specific to Celeste; some ar
 * **SDSS**, **Stripe 82**, **run**/**camcol**/**field**: see [[About SDSS and Stripe 82]]
 * **Degrees, arcminutes, arcseconds**: these are units of "position" in the sky, each 1/60th of the previous one. See [Wikipedia](https://en.wikipedia.org/wiki/Minute_and_second_of_arc).
 * **Catalog**: a list of light sources (in a particular image or sky region), usually including parameters of the source, either estimated in some way or as "ground truth" (i.e., for synthetic imagery).
+* **Photo**: the name of the legacy image analysis pipeline used to generate catalogs from imagery. This is the previous state-of-the-art which Celeste aims to improve upon.
 
 ## Image parameters
 
