@@ -61,7 +61,7 @@ where
   and (flags & @bad_flags) = 0
 ```
 
-where you can modify the bounds on `ra` and `dec`. Finally, download the `mydb.s82_coadd` table as a FITS file.
+where you can modify the bounds on `ra` and `dec`. Finally, download the `coadd_field_catalog` table as a FITS file (you can go to the "MyDB" tab and follow the links).
 
 ### How to run CAS queries
 
