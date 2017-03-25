@@ -35,7 +35,7 @@ server (and checked into the Celeste repository under `test/data`).
 
 ## Imagery
 
-For Stripe82, one can use real SDSS imagery which has already been downloaded and checked in (under
+For Stripe82, one can use real SDSS imagery which has already been downloaded (under
 `test/data`).
 
 For any ground truth catalog, one can generate synthetic imagery in two ways:
@@ -43,8 +43,10 @@ For any ground truth catalog, one can generate synthetic imagery in two ways:
 * Using GalSim, with the `benchmark/galsim/galsim_field.py` script. See the README in that directory
   for more details (setting up GalSim is nontrivial). This process will generate a FITS file under
   `benchmark/galsim/output`.
-* By drawing from the Celeste likelihood model. TODO: this has yet to be implemented.
-
+* By drawing from the Celeste likelihood model (implemented in `src/Synthetic.jl`), using the command
+    ```
+    $ julia generate_synthetic_field.jl <ground truth CSV>
+    ```
 
 ## Reading the Stripe82 "primary" catalog
 
