@@ -1,6 +1,6 @@
 ## About the science
 
-* [[Glossary and guide to Celeste parameters]] is a good place to start (and return to often) to learn about the many domain-specific terms you'll come across in Celeste.
+* [[Glossary and guide to Celeste parameters]] is a good place to start (and return to often) to learn about the many domain-specific terms you'll come across in Celeste. In particular, you can find a precise definition of each parameter inferred by Celeste and the appropriate units.
 * [[About SDSS and Stripe 82]] will tell you about the source of Celeste's imagery, SDSS
 * [[Coordinate systems]] covers some subtle details about coordinate systems in Celeste
 
