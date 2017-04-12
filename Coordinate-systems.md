@@ -2,7 +2,7 @@
 
 Every FITS image involves two coordinate systems:
 
-1. **Pixel coordinates** or **image coordinates** index pixels in the image as an array with integral indices. Pixel coordinates are given as a tuple (X, Y). Pixel coordinates typically start at (0, 0), which is typically plotted at the lower-left corner of the image, with the X coordinate increasing to the right and the Y coordinate increasing upwards.
+1. **Pixel coordinates** or **image coordinates** index pixels in the image as an array with integral indices. Pixel coordinates are given as a tuple (X, Y). Pixel coordinates typically start at (1, 1), which is typically plotted at the lower-left corner of the image, with the X coordinate increasing to the right and the Y coordinate increasing upwards. (So the lower-left-most corner of the image is at pixel coordinate (0.5, 0.5).
 
 2. **World coordinates** denote a common coordinate system across images, generically denoted as a tuple (u, v).
 
