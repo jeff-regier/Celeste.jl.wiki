@@ -31,10 +31,10 @@ Then, you can fetch ground truth catalog data by selecting the "Stripe82" contex
 
 ```sql
 --declare @BRIGHT bigint set @BRIGHT=dbo.fPhotoFlags('BRIGHT')
-declare @EDGE bigint set @EDGE=dbo.fPhotoFlags('EDGE')
 declare @SATURATED bigint set @SATURATED=dbo.fPhotoFlags('SATURATED')
+declare @EDGE bigint set @EDGE=dbo.fPhotoFlags('EDGE')
 declare @NODEBLEND bigint set @NODEBLEND=dbo.fPhotoFlags('NODEBLEND')
-declare @bad_flags bigint set @bad_flags=(@SATURATED|@EDGE|@NODEBLEND)
+declare @bad_flags bigint set @bad_flags=(@EDGE|@NODEBLEND)
 
 select *
 from (
@@ -47,7 +47,8 @@ from (
     fracdev_r,
     devab_r, expab_r,
     devphi_r, expphi_r,
-    devrad_r, exprad_r
+    devrad_r, exprad_r,
+    (flags & @SATURATED) as is_saturated
   into coadd_field_catalog
   from stripe82.photoobj
   where
