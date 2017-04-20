@@ -4,16 +4,17 @@ The Celeste model has a lot of parameters. Many are specific to Celeste; some ar
 
 * **Light source** or just **source**: refers to a star or galaxy, or generically an object in an image which we wish to make inference about.
 * **FITS file**: a standard, widely-used file format in astronomy. A FITS file can contain one or more *extensions*, each of which contains an image (a 2-D array of values, interpreted as *counts*) and headers (a list of key-value pairs, possibly with comments). FITS files can contain non-image data but we don't do that.
-* **nanomaggy** (nMgy): a unit of flux; the physical unit of brightness throughout Celeste.
+* **nanomaggy** (nMgy): a unit of flux; the physical unit of brightness throughout Celeste. (But see [[About SDSS and Stripe 82]] for details on interpreting pixel values.)
 * **SDSS**, **Stripe 82**, **run**/**camcol**/**field**: see [[About SDSS and Stripe 82]]
 * **Degrees, arcminutes, arcseconds**: these are units of "position" in the sky, each 1/60th of the previous one. See [Wikipedia](https://en.wikipedia.org/wiki/Minute_and_second_of_arc).
 * **Catalog**: a list of light sources (in a particular image or sky region), usually including parameters of the source, either estimated in some way or as "ground truth" (i.e., for synthetic imagery).
 * **Photo**: the name of the legacy image analysis pipeline used to generate catalogs from imagery. This is the previous state-of-the-art which Celeste aims to improve upon.
+* **Photo-electrons**, **counts**, **data numbers (DNs)**, **gain**, **calibration**: see [[About SDSS and Stripe 82]].
 
 ## Image parameters
 
-* **Optical sensitivity** "iota": the number of "counts" (the raw units of the image) per nMgy of flux; describes the "gain" of the instrument used to take a particular image.
-* **Sky level** "epsilon": the baseline brightness of an image, in nMgy per pixel; this amount of brightness would be observed even in an area of sky with no light sources present.
+* **Optical sensitivity** "iota": the number of photo-electrons (the quantity that is Poisson distributed, and thus is modeled by Celeste) per nMgy of flux. See [[About SDSS and Stripe 82]].
+* **Sky level** (`SkyIntensity`): the background brightness of an image; this amount of brightness would be observed even in an area of sky with no light sources present. See [[About SDSS and Stripe 82]].
 * **World coordinate system** (**WCS**): see [[Coordinate systems]]
 * **Point spread function** (PSF): in an ideal world, a point source of light out there in space would create a single bright pixel in our image. In reality, because of imperfect optics and the atmosphere, light gets scattered or blurred before hitting our image sensors. We represent this by a point spread function: a 2-D function f(i,j) indicating how much light is generated at pixel (i,j) by a point source of light at pixel coordinate (0, 0). The function is nonnegative and should sum (or integrate) to one. The PSF generally varies between images and even between locations within an image, though the latter is not currently supported by Celeste. Celeste represents the PSF in pixel coordinates. We can represent it by a continuous function (e.g., a mixture of Gaussians, the current approach) or by an image (a soon-forthcoming approach to replace the mixture of Gaussians); in either case, the PSF is effectively convolved with an imagined "true" image to produce the observed image. SDSS records information about the PSF in the FITS header.
 
