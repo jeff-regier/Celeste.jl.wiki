@@ -71,4 +71,4 @@ Take a look at the bottom of `galsim_benchmarks.py`. There are many simple examp
 
 In addition to the above benchmarks, there is a separate script, `benchmarks/galsim/galsim_field.py`, which generates synthetic images the size of an SDSS frame based on a ground truth catalog. You can learn more about generating ground truth catalogs at [[Accuracy benchmarks]].
 
-Run `galsim_field.py <catalog CSV>` to generate the FITS file from the catalog (with five images, one per color band).
+In the Vagrant VM, run `galsim_field.py /celeste/benchmark/accuracy/output/<catalog CSV>` to generate the FITS file from the catalog (with five images, one per color band).
