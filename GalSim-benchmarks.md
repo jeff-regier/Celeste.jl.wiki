@@ -67,11 +67,8 @@ The per-source headers are suffixed with an integer 1-`CLNSRC` indexing the rele
 
 Take a look at the bottom of `galsim_benchmarks.py`. There are many simple examples and you can add a new (decorated) function to define a new test case.
 
-## The 500-source field
+## Generating a synthetic field
 
-In addition to the above benchmarks, there is a separate script, `benchmarks/galsim/galsim_field.py`, which generates a single field-sized image with 500 light sources. The process actually requires two steps:
+In addition to the above benchmarks, there is a separate script, `benchmarks/galsim/galsim_field.py`, which generates synthetic images the size of an SDSS frame based on a ground truth catalog. You can learn more about generating ground truth catalogs at [[Accuracy benchmarks]].
 
-1. Run `generate_catalog_from_prior.jl` to draw 500 sources from the Celeste prior and generate a FITS catalog (a FITS file with no image, just a data table holding characteristics of each source, one row per source).
-2. Run `galsim_field.py` to generate the FITS image from the catalog (actually five images, one per color band).
-
-The script `run_galsim_field.jl` runs Celeste joint inference on these images, prints a summary of results, and writes full results to `galsim_field_results.csv` for debugging.
+Run `galsim_field.py <catalog CSV>` to generate the FITS file from the catalog (with five images, one per color band).
