@@ -109,15 +109,15 @@ Here are some examples of use (commands are relative to the `benchmark/accuracy`
     ```
     $ julia write_ground_truth_catalog_csv.jl coadd
     $ julia sdss_rcf_to_csv.jl \
-        --objid-csv output/stripe82_coadd_catalog_<hash>.csv
+        --objid-csv output/coadd_for_4263_5_119_<hash>.csv
     $ julia run_celeste_on_field.jl --use-full-initialization \
         output/sdss_4263_5_119_primary_<hash>.csv
     $ julia score_predictions.jl \
-        output/stripe82_coadd_catalog_<hash>.csv \
+        output/coadd_for_4263_5_119_<hash>.csv \
         output/sdss_4263_5_119_primary_<hash>.csv \
         output/sdss_4263_5_119_predictions_<hash>.csv
     $ julia score_uncertainty.jl \
-        output/stripe82_coadd_catalog_<hash>.csv \
+        output/coadd_for_4263_5_119_<hash>.csv \
         output/sdss_4263_5_119_predictions_<hash>.csv
     ```
     
