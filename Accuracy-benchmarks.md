@@ -28,8 +28,8 @@ $ julia write_ground_truth_catalog_csv.jl [coadd|prior]
 
 writes a ground truth catalog to the `output` subdirectory.
 
-* `coadd` uses the SDSS Stripe82 "coadd" catalog, already (manually) pulled from the SDSS CasJobs
-server (and checked into the Celeste repository under `test/data`).
+* `coadd` uses the SDSS Stripe82 "coadd" catalog, already pulled from the SDSS CasJobs
+server (in FITS format). By default, this uses the coadd file for the 4263/5/119 RCF stored under `test/data`, but you can specify a path manually as the next command-line argument. (Use `make RUN=... CAMCOL=... FIELD=...` in the `test/data` directory to pull these files from the SDSS server.)
 * `prior` draws 500 random sources from the Celeste prior (with a few added prior distributions for
   parameters which don't have a prior specified in Celeste).
 
