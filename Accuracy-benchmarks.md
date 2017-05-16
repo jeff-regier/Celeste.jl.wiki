@@ -77,7 +77,8 @@ catalog, writing predictions to a new catalog under the `output` subdirectory.
   `--use-full-initialization`, Celeste will be initialized with all information from the given
   catalog, so you can mimic how Celeste get initialized with the SDSS "primary" catalog in real
   runs.
-* The script supports single or joint inference and MOG or FFT PSF models.
+* The script supports single or joint inference.
+* The script writes predictions in both the common catalog CSV format and JLD format, a direct serialization of the `OptimizedSource` Julia structures. (This is how results are saved in production Celeste runs.)
 
 ## Scoring accuracy
 
@@ -155,3 +156,5 @@ Here are some examples of use (commands are relative to the `benchmark/accuracy`
 ## Utilities
 
 SDSS imagery, as downloaded from the server, comes in one FITS file per frame, with pixels in units of nMgy, sky-subtracted, with somewhat complicated calibration data in additional extensions. Celeste works with pixels in units of nelec, with sky added. (See [[About SDSS and Stripe 82]] for details.) The script `extract_sdss_image.jl` reads SDSS imagery for a given RCF using `SDSSIO.jl` and writes a single FITS file with all five frames (one for each band) included as five extensions, with pixels in units of nelec, sky-added, as analyzed by Celeste. This is also the way synthetic and GalSim images are written, so this facilitates direct comparison between real and synthetic imagery for the same frame. The output file from `extract_sdss_image.jl` also includes average sky level and gain parameters (in the extension headers), for convenience. (But in real SDSS imagery, these calibration values can vary across the image, so this is just a summary.)
+
+The script `jld_catalog_to_csv.jl` converts a JLD catalog to the common catalog CSV format. Note this is slightly more than just converting numbers from one format to another---in some cases, units also change, as the JLD catalog uses Celeste's internal parameter representation, while the common catalog CSV format sometimes uses more interpretable physical units.
