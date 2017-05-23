@@ -9,6 +9,22 @@
 * [[Accuracy benchmarks]] is a suite of scripts for running Celeste on real and synthetic imagery, checking results against ground truth.
 * [[GalSim benchmarks]] is a bit of code for generating synthetic imagery using the third-party GalSim library.
 
+
+## Running Celeste
+
+#### Data
+* You'll need images. Celeste is tested with [SDSS DR-12](http://www.sdss.org/dr12/).
+* ...
+
+#### On a single computer
+* ...
+
+#### On a cluster
+* Celeste uses the [Gasp.jl](https://github.com/kpamnany/Gasp.jl) package for running on multiple nodes. `Dtree` is used for  scheduling and `Garray` is used for storing parameters.
+* After Gasp.jl is added and built (requires MPI), the environment variable `USE_DTREE` must be set to enable multi-node functionality in Celeste (requires re-precompilation).
+* Multi-node runs are launched using `infer-boxes.jl`, which takes the following parameters:
+* ...
+
 ## About the code
 
 * [[The `Configs.Config` object]]
