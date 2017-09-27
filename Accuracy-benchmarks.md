@@ -45,7 +45,7 @@ For any ground truth catalog, one can generate synthetic imagery in two ways:
   `benchmark/galsim/output`.
 * By drawing from the Celeste likelihood model (implemented in `src/Synthetic.jl`), and inserting synthetic light sources into template imagery (metadata only, pixels are all new), using the command
     ```
-    $ julia generate_synthetic_field.jl <run> <camcol> <field> <ground truth CSV>
+    $ julia generate_synthetic_field.jl <ground truth CSV>
     ```
 
 ## Reading the Stripe82 "primary" catalog
