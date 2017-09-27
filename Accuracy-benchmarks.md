@@ -142,12 +142,10 @@ Here are some examples of use (commands are relative to the `benchmark/accuracy`
 * To run Celeste on another SDSS RCF using "primary" predictions both for initialization and as ground truth:
     
     ```
-    $ julia sdss_rcf_to_csv.jl \
-        --run 6075 --camcol 2 --field 29
+    $ julia sdss_rcf_to_csv.jl
     $ julia run_celeste_on_field.jl --use-full-initialization \
-        --run 6075 --camcol 2 --field 29 \
-        output/sdss_6075_2_29_primary_<hash>.csv
+        output/sdss_4263_5_119_primary_<hash>.csv
     $ julia score_predictions.jl \
-        output/sdss_6075_2_29_primary_<hash>.csv \
-        output/sdss_6075_2_29_predictions_<hash>.csv
+        output/sdss_4263_5_119_primary_<hash>.csv \
+        output/sdss_4263_5_119_predictions_<hash>.csv
     ```
