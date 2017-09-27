@@ -129,10 +129,10 @@ Here are some examples of use (commands are relative to the `benchmark/accuracy`
     # go to benchmark/galsim/ and generate synthetic imagery from the above-generated catalog
     $ julia run_celeste_on_field.jl \
         output/prior_<hash>.csv
-        --image-fits ../galsim/output/prior_<hash>_images_<hash>.fits
+        --images-jld output/prior_<hash>_synthetic_<hash>.jld
     $ julia run_celeste_on_field.jl \
         output/prior_<hash>.csv
-        --image-fits ../galsim/output/prior_<hash>_images_<hash>.fits
+        --images-jld output/prior_<hash>_synthetic_<hash>.jld
         --joint
     $ julia score_predictions.jl \
         output/prior_<hash>.csv \
