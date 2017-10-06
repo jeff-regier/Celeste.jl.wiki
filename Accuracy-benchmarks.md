@@ -66,17 +66,17 @@ You can also specify a different RCF and omit the ground truth catalog, to run C
 
 ## Running Celeste
 
-The script `run_celeste_on_field.jl` will run Celeste on given imagery, with a given initialization
-catalog, writing predictions to a new catalog under the `output` subdirectory.
+The script `run_celeste_on_field.jl` will run Celeste on given images, writing predictions to a
+new catalog under the `output` subdirectory.
 
-* You can specify a FITS file containing imagery, or the default behavior is to read Stripe82 SDSS
-  imagery.
-* By default, Celeste will be initialized only with a noisy position, so you can pass a ground truth
-  catalog for synthetic imagery without "cheating". Alternatively, if you pass
-  `--use-full-initialization`, Celeste will be initialized with all information from the given
-  catalog, so you can mimic how Celeste get initialized with the SDSS "primary" catalog in real
-  runs.
-* The script supports single or joint inference.
+* The default behavior is to read Stripe82 SDSS images. You can specify a JLD file containing
+  imagery to use instead with `--images-jld <filename>`.
+* By default, Celeste detects sources on the images. To skip this and initialize sources from an existing
+  CSV catalog, use `--initialization-catalog <filename>`. Sources will be initialized only with a
+  noisy position, so you can pass a ground truth catalog for synthetic imagery without "cheating".
+  Alternatively, if you pass `--use-full-initialization`, Celeste will be initialized with all
+  information from the given catalog.
+* The script supports single (default) or joint inference (`--joint`).
 * The script writes predictions in the common catalog CSV format.
 
 ## Scoring accuracy
